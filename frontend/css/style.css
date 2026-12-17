@@ -1,0 +1,241 @@
+/* =========================================================
+   Lumen Cinema - styles
+   The colours are taken from the client's mockups.
+   ========================================================= */
+
+/* ---------- Colours (used everywhere with var(--name)) ---------- */
+:root {
+  --background: #16171b;
+  --header: #131418;
+  --card: #1c1e24;
+  --input: #141519;
+  --border: #33363f;
+  --text: #f3f3f1;
+  --grey-text: #9b9ea6;
+  --yellow: #f3b544;
+  --red: #f08a6c;
+  --green: #5fc4a6;
+}
+
+/* ---------- Basic page ---------- */
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--yellow);
+  text-decoration: none;
+}
+
+/* ---------- Header (top bar) ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--yellow);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--grey-text);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2c2f37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* ---------- Footer (bottom bar) ---------- */
+footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 40px;
+  border-top: 1px solid var(--border);
+  color: var(--grey-text);
+  font-size: 14px;
+}
+
+footer a {
+  color: var(--grey-text);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button-yellow {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+/* ---------- Cards and forms ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+}
+
+/* Two input fields side by side */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--grey-text);
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--yellow);
+}
+
+.small-text {
+  color: var(--grey-text);
+  font-size: 13px;
+}
+
+.error {
+  color: var(--red);
+  font-size: 14px;
+}
+
+/* Green text shown after saving ("Profile saved." etc.) */
+.message {
+  color: var(--green);
+  font-size: 14px;
+}
+
+/* ---------- Page layout: menu on the left, content on the right ---------- */
+.profile-page {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.menu-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: var(--grey-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-button.active {
+  background: var(--card);
+  border-left-color: var(--yellow);
+  color: var(--text);
+  font-weight: bold;
+}
+
+/* The area on the right with the cards */
+.content {
+  max-width: 760px;
+}
+
+/* Settings: text on the left, checkbox on the right */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-row input {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Mobile phones: put everything in one column ---------- */
+@media (max-width: 800px) {
+  header,
+  footer {
+    padding: 16px 20px;
+  }
+
+  .profile-page {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
