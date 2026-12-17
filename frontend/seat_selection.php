@@ -37,7 +37,7 @@ $rows = "ABCDEFGHIJ";
 
     <title>Lumen Cinema - Seat Selection</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
 
@@ -340,6 +340,10 @@ $rows = "ABCDEFGHIJ";
 
     </main>
 
+    <footer>
+        <span>Lumen Cinema · Zürich</span>
+        <span><a href="#">Imprint</a> · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </footer>
 </body>
 
 </html>
